@@ -26,6 +26,7 @@ function Row({ p, index, onPreview }) {
 
   return (
     <Reveal
+      x={index % 2 ? -70 : 70}
       onMouseEnter={() => imgOk && onPreview(p.shot)}
       onMouseLeave={() => onPreview(null)}
       className="group relative border-t border-soft px-4 py-6.5 transition-colors last:border-b hover:bg-lime/[.03] sm:px-7 sm:py-8"
@@ -104,7 +105,7 @@ export default function Projects() {
 
   let n = 0
   return (
-    <section id="projects" className="py-22">
+    <section id="projects" className="overflow-x-clip py-22">
       <div className={W}>
         <SectionHead tag="things I've built" right="from github" title="Projects I've shipped." />
         {groups.map((g, gi) => (

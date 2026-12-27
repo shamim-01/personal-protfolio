@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { W, EASE, Magnetic, use3D } from './ui'
+import HeroPhoto from './HeroPhoto'
 import { useTyped, useClock } from '../hooks'
 import { profile, building, ticker } from '../data'
 
@@ -17,9 +18,9 @@ function Letters({ text }) {
       {[...text].map((c, i) => (
         <span key={i} aria-hidden className="-mb-[.1em] inline-block overflow-hidden pb-[.1em] align-bottom">
           <motion.span
-            className="inline-block cursor-default"
+            className="animate-namewave inline-block cursor-default"
+            style={{ animationDelay: `${2 + i * 0.12}s` }}
             variants={{ hidden: { y: '115%' }, show: { y: 0, transition: { duration: 0.9, ease: EASE, delay: 0.1 + i * 0.05 } } }}
-            whileHover={{ color: '#90EE90', transition: { duration: 0.15 } }}
           >
             {c}
           </motion.span>
@@ -29,72 +30,53 @@ function Letters({ text }) {
   )
 }
 
-export default function Hero() {
+export default function Hero({ ready }) {
   const typed = useTyped(profile.roles)
   const time = useClock()
-  const items = [...ticker, ...ticker]
   const { scrollY } = useScroll()
   const y1 = useTransform(scrollY, [0, 700], [0, 110])
   const y2 = useTransform(scrollY, [0, 700], [0, -70])
-  const show3D = use3D()
-  const float = typeof window !== 'undefined' && innerWidth >= 680
 
   return (
-    <section id="now" className="relative overflow-hidden pt-16">
-      <motion.div style={{ y: y1 }} className="pointer-events-none absolute -left-24 -top-28">
-        <motion.div animate={float ? { x: [0, 60, 0], y: [0, 40, 0] } : {}} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} className="size-[420px] rounded-full bg-lime opacity-20 blur-[90px]" />
-      </motion.div>
-      <motion.div style={{ y: y2 }} className="pointer-events-none absolute -right-20 top-36">
-        <motion.div animate={float ? { x: [0, -50, 0], y: [0, -30, 0] } : {}} transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }} className="size-[340px] rounded-full bg-data opacity-[.14] blur-[90px]" />
-      </motion.div>
-
-      {show3D && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 1.6 }} className="pointer-events-none absolute inset-0">
-          <Suspense fallback={null}><Network /></Suspense>
-        </motion.div>
-      )}
-
-      <motion.div variants={container} initial="hidden" animate="show" className={`${W} relative grid items-start gap-9 md:grid-cols-[1.3fr_1fr] md:gap-12`}>
-        <div>
-          <motion.p variants={item} className="mb-1.5 font-mono text-[13px] text-muted">
-            Hey, I'm <span className="text-lime">{typed}</span>
-            <span className="ml-[3px] inline-block h-[1em] w-2 translate-y-[2px] animate-blink bg-lime" />
+    <section id="now" className="relative overflow-hidden bg-[#eef5fb] text-[#111820]">
+      <motion.div variants={container} initial="hidden" animate={ready ? 'show' : 'hidden'} className={`${W} relative grid min-h-[520px] items-center gap-2 md:grid-cols-[1fr_1.1fr]`}>
+        <div className="relative z-10 py-14 md:py-16">
+          <motion.p variants={item} className="mb-2 text-[12.5px] font-medium text-[#71808a]">
+            Hey, I'm <span className="text-[#5f7891]">{typed}</span>
           </motion.p>
-          <motion.h1 variants={{ hidden: {}, show: {} }} className="mb-5.5 font-serif text-[clamp(38px,5.6vw,64px)] font-semibold leading-[1.06]">
-            <Letters text="Shamim" /><br /><Letters text="Alam." />
+          <motion.h1 variants={{ hidden: {}, show: {} }} className="mb-5 font-serif text-[clamp(43px,5.2vw,68px)] font-black leading-[1.02] tracking-[-0.035em] text-[#101820]">
+            Designing for<br />Amazing People
           </motion.h1>
-          <motion.p variants={item} className="max-w-[50ch] text-[17.5px] text-muted">{profile.intro}</motion.p>
+          <motion.p variants={item} className="max-w-[46ch] text-[13.5px] leading-6 text-[#6d7d88]">
+            {profile.intro}
+          </motion.p>
           <motion.div variants={item} className="mt-7 flex flex-wrap gap-3">
             <Magnetic>
-              <a href={profile.cv} download className="inline-block rounded-full border border-lime bg-lime px-[22px] py-3 text-sm font-semibold text-limeink no-underline transition-shadow hover:shadow-[0_8px_22px_rgba(144,238,144,.3)]">Download CV ↓</a>
+              <a href={profile.cv} download className="shine inline-flex items-center gap-2 rounded-full bg-[#90b9f4] px-5 py-2.5 text-[12px] font-semibold text-[#17314a] no-underline transition-shadow hover:shadow-[0_8px_22px_rgba(88,143,210,.22)]">
+                Download CV <span className="flex size-6 items-center justify-center rounded-full bg-[#17283a] text-white">↓</span>
+              </a>
             </Magnetic>
             <Magnetic>
-              <a href="#projects" className="inline-block rounded-full border border-line px-[22px] py-3 text-sm font-semibold no-underline transition-colors hover:border-lime hover:text-lime">View projects →</a>
+              <a href="#projects" className="inline-flex items-center rounded-full border border-[#b9c9d6] px-5 py-2.5 text-[12px] font-semibold text-[#17314a] no-underline transition-colors hover:border-[#90b9f4]">
+                View projects →
+              </a>
             </Magnetic>
           </motion.div>
-          <motion.div variants={item} className="mt-8.5 border-t border-soft pt-[18px] font-mono text-[13px] text-muted">
-            now → <b className="font-medium text-lime">{profile.now}</b>
-            <br />Dhaka, Bangladesh · {time}
+          <motion.div variants={item} className="mt-7 flex items-center gap-2">
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex size-7 items-center justify-center rounded-full border border-[#d6e0e8] bg-[#f9fbfd] text-[10px] font-bold no-underline">in</a>
+            <a href={profile.github} target="_blank" rel="noreferrer" className="flex size-7 items-center justify-center rounded-full border border-[#d6e0e8] bg-[#f9fbfd] text-[10px] font-bold no-underline">gh</a>
+            <span className="ml-1 text-[10.5px] text-[#71808a]">Dhaka, Bangladesh · {time}</span>
+          </motion.div>
+          <motion.div variants={item} className="mt-5 border-t border-[#d5e1ea] pt-3 text-[11.5px] text-[#71808a]">
+            now → <b className="font-medium text-[#3f6688]">{profile.now}</b>
           </motion.div>
         </div>
 
-        <motion.div variants={container}>
-          <motion.div variants={slide} className="mb-3.5 flex justify-between font-mono text-[12.5px] text-muted"><span>what I'm working on</span><span>·</span></motion.div>
-          {building.map(([t, s]) => (
-            <motion.div key={t} variants={slide} whileHover={{ x: 10 }} className="border-t border-soft py-4 last:border-b">
-              <h4 className="mb-1 text-lg font-semibold">{t}</h4>
-              <p className="font-mono text-[13.5px] text-muted">{s}</p>
-            </motion.div>
-          ))}
+        <motion.div variants={container} className="relative self-end">
+          <motion.div variants={item}>
+            {ready ? <HeroPhoto /> : <div className="mx-auto aspect-square w-full max-w-[380px]" />}
+          </motion.div>
         </motion.div>
-      </motion.div>
-
-      <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1, duration: 0.8, ease: EASE }} className="relative mt-12 overflow-hidden bg-lime text-limeink">
-        <div className="flex w-max animate-ticker whitespace-nowrap hover:[animation-play-state:paused]">
-          {items.map((t, i) => (
-            <span key={i} className="px-7 py-3 font-mono text-[13.5px] font-medium">{t}<span className="ml-14 opacity-60">•</span></span>
-          ))}
-        </div>
       </motion.div>
     </section>
   )

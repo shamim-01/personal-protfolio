@@ -22,7 +22,7 @@ export function ContactHeading() {
       <span className="relative inline-block italic text-lime" aria-label="together.">
         together.
         <svg viewBox="0 0 300 14" fill="none" preserveAspectRatio="none" className="absolute -bottom-3 left-0 h-3 w-full overflow-visible" aria-hidden>
-          <motion.path initial="hidden" whileInView="show" viewport={{ once: true }} variants={draw} d="M2 9 C 55 1, 110 14, 170 6 S 270 3, 298 9" stroke="#90EE90" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <motion.path initial="hidden" whileInView="show" viewport={{ once: true }} variants={draw} d="M2 9 C 55 1, 110 14, 170 6 S 270 3, 298 9" stroke="#4b83bd" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
       </span>
     </motion.h2>

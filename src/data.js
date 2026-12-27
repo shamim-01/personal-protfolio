@@ -7,7 +7,7 @@ export const profile = {
     'I build responsive web experiences with React and Tailwind CSS, and develop full-stack applications using Node.js, Express and MongoDB. I also work with SQL, Python and Power BI to uncover insights and create practical dashboards. I’m currently learning Next.js and TypeScript to grow as a frontend developer.',
   now: 'Associate UI Engineer at ERA-InfoTech, building side projects and growing across development and data.',
   cv: '/shamim_Alam.pdf', // put the PDF in /public
-  photo: '/images/profile.jpg', // put the image in /public/images
+  photo: '/images/hero-profile.png', // attached hero portrait
   email: 'shamimalam4949@gmail.com',
   github: 'https://github.com/shamim-01',
   linkedin: 'https://www.linkedin.com/in/shamimalam786/',

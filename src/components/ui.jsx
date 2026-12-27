@@ -22,8 +22,8 @@ export function Reveal({ as = 'div', className = '', children, x = 0, ...rest })
   return (
     <M
       ref={ref}
-      initial={{ opacity: 0, y: 28, x }}
-      whileInView={{ opacity: 1, y: 0, x: 0, transition: { duration: 0.7, delay, ease: EASE } }}
+      initial={{ opacity: 0, y: 48, x, filter: 'blur(8px)' }}
+      whileInView={{ opacity: 1, y: 0, x: 0, filter: 'blur(0px)', transition: { duration: 0.7, delay, ease: EASE } }}
       viewport={{ once: true, amount: 0.15 }}
       className={className}
       {...rest}
@@ -41,7 +41,7 @@ export function Card({ className = '', children }) {
   const px = useMotionValue(0), py = useMotionValue(0)
   const rotateX = useSpring(useTransform(py, [-0.5, 0.5], [4, -4]), { stiffness: 200, damping: 20 })
   const rotateY = useSpring(useTransform(px, [-0.5, 0.5], [-4, 4]), { stiffness: 200, damping: 20 })
-  const spot = useMotionTemplate`radial-gradient(260px circle at ${mx}px ${my}px, rgba(144,238,144,.13), transparent 65%)`
+  const spot = useMotionTemplate`radial-gradient(260px circle at ${mx}px ${my}px, rgba(75,131,189,.13), transparent 65%)`
 
   const move = (e) => {
     const r = ref.current.getBoundingClientRect()
@@ -55,12 +55,12 @@ export function Card({ className = '', children }) {
       ref={ref}
       onMouseMove={move}
       onMouseLeave={leave}
-      initial={{ opacity: 0, y: 32, scale: 0.97 }}
+      initial={{ opacity: 0, y: 60, scale: 0.9 }}
       whileInView={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, delay, ease: EASE } }}
       whileHover={{ y: -5, transition: { duration: 0.2 } }}
       viewport={{ once: true, amount: 0.15 }}
       style={{ rotateX, rotateY, transformPerspective: 900 }}
-      className={`relative overflow-hidden rounded-[14px] border border-line bg-panel p-6 transition-[border-color,box-shadow] duration-300 hover:border-lime hover:shadow-[0_14px_30px_rgba(0,0,0,.35)] ${className}`}
+      className={`shine relative overflow-hidden rounded-[14px] border border-line bg-panel p-6 transition-[border-color,box-shadow] duration-300 hover:border-lime hover:shadow-[0_14px_30px_rgba(0,0,0,.35)] ${className}`}
     >
       <motion.div className="pointer-events-none absolute inset-0" style={{ background: spot }} />
       {children}
@@ -78,7 +78,8 @@ export function Chip({ children }) {
       whileInView={{ opacity: 1, scale: 1, transition: { delay: delay * 0.6, type: 'spring', stiffness: 260, damping: 18 } }}
       whileHover={{ y: -3 }}
       viewport={{ once: true }}
-      className="cursor-default rounded-full border border-line px-3 py-[5px] font-mono text-[12.5px] transition-colors hover:border-lime hover:text-lime"
+      style={{ animationDelay: `${delay * 3}s` }}
+      className="animate-float cursor-default rounded-full border border-line px-3 py-[5px] font-mono text-[12.5px] transition-colors hover:border-lime hover:text-lime"
     >
       {children}
     </motion.span>
@@ -92,8 +93,8 @@ export function SubHead({ children, className = '' }) {
 // heading: words slide up from a mask, then the accent line draws in.
 // The viewport trigger sits on the <h2> itself (not on the clipped words).
 const headWord = {
-  hidden: { y: '110%' },
-  show: (i) => ({ y: 0, transition: { duration: 0.7, delay: i * 0.05, ease: EASE } }),
+  hidden: { y: '110%', rotate: 12 },
+  show: (i) => ({ y: 0, rotate: 0, transition: { duration: 0.7, delay: i * 0.05, ease: EASE } }),
 }
 const headLine = {
   hidden: { width: 0 },

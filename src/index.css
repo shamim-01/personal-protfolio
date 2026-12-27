@@ -1,34 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0A0B08;
-  --color-panel: #111309;
-  --color-line: #262920;
-  --color-soft: #1A1C14;
-  --color-ink: #EDEEE6;
-  --color-muted: #8D9184;
-  --color-lime: #90EE90;
-  --color-limeink: #10130a;
-  --color-data: #90EE90;
-  --color-paper: #F1EFE6;
-  --color-paperink: #14150F;
-  --color-papermuted: #6B6C61;
-  --color-paperline: #DEDACB;
+  --color-bg: #eef5fb;
+  --color-panel: #f9fcff;
+  --color-line: #d3e1ec;
+  --color-soft: #dfe8ef;
+  --color-ink: #172a3a;
+  --color-muted: #667a8b;
+  --color-lime: #4b83bd;
+  --color-limeink: #ffffff;
+  --color-data: #5e86ec;
+  --color-paper: #e4eff7;
+  --color-paperink: #172a3a;
+  --color-papermuted: #63788a;
+  --color-paperline: #cbdbe8;
 
   --font-serif: 'Fraunces', Georgia, serif;
   --font-sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
+  --animate-namewave: namewave 5s ease-in-out infinite;
+  --animate-float: float 4s ease-in-out infinite;
   --animate-ticker: ticker 30s linear infinite;
   --animate-blink: blink 1s steps(1) infinite;
   --animate-dot: dot 2.4s ease-in-out infinite;
   --animate-ring: ring 2s ease-out infinite;
   --animate-rise: rise 0.65s ease both;
 
+  @keyframes namewave { 8% { color: var(--color-lime) } 16% { color: var(--color-ink) } }
+  @keyframes float { 50% { translate: 0 -5px } }
   @keyframes ticker { to { transform: translateX(-50%) } }
   @keyframes blink { 50% { opacity: 0 } }
-  @keyframes dot { 0%,100% { box-shadow: 0 0 0 0 rgba(144,238,144,.55) } 50% { box-shadow: 0 0 0 5px rgba(144,238,144,0) } }
-  @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(144,238,144,.6) } 100% { box-shadow: 0 0 0 12px rgba(144,238,144,0) } }
+  @keyframes dot { 0%,100% { box-shadow: 0 0 0 0 rgba(75,131,189,.4) } 50% { box-shadow: 0 0 0 5px rgba(75,131,189,0) } }
+  @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(75,131,189,.45) } 100% { box-shadow: 0 0 0 12px rgba(75,131,189,0) } }
   @keyframes rise { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
 }
 
@@ -52,3 +56,12 @@ body {
 
 @keyframes bob { 50% { transform: translateY(-6px) } }
 @keyframes flow { to { background-position: 200% 0 } }
+
+/* light sweep across cards and the main button */
+.shine { position: relative; overflow: hidden; }
+.shine::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.14) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.shine:hover::after { transform: translateX(120%); transition: transform .8s ease; }

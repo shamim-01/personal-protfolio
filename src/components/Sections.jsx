@@ -1,5 +1,7 @@
 import { lazy, Suspense } from 'react'
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useScroll } from 'framer-motion'
+import { ScrollWords } from './Effects'
 import { W, Card, Chip, SubHead, SectionHead, Reveal, CountUp, use3D } from './ui'
 
 const Knot = lazy(() => import('./Scene').then((m) => ({ default: m.ContactKnot })))
@@ -37,11 +39,11 @@ export function Snapshot() {
           <Card>
             <p className="mb-3.5 font-mono text-xs text-muted">what I reach for</p>
             <ul className="m-0 flex list-none flex-col gap-[9px] p-0">
-              {stack.map(([k, v]) => (
-                <li key={k} className="flex items-start justify-between gap-3 font-mono text-[13.5px]">
+              {stack.map(([k, v], i) => (
+                <motion.li key={k} initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 + i * 0.12 }} className="flex items-start justify-between gap-3 font-mono text-[13.5px]">
                   <span className="shrink-0">{k}</span>
                   <span className="min-w-0 break-words text-right text-muted">{v}</span>
-                </li>
+                </motion.li>
               ))}
             </ul>
           </Card>
@@ -63,20 +65,20 @@ export function About() {
   return (
     <section id="about" className="bg-paper py-22 text-paperink">
       <div className={`${W} grid items-start gap-8 md:grid-cols-[.72fr_1.28fr] md:gap-14`}>
-        <div className="max-w-[300px]">
+        <motion.div initial={{ opacity: 0, x: -60, rotate: -8 }} whileInView={{ opacity: 1, x: 0, rotate: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ type: 'spring', stiffness: 80, damping: 14 }} className="max-w-[300px]">
           <div className="group relative aspect-[1/1.08] transition-transform duration-300 hover:-translate-y-1 hover:-rotate-[1.5deg]">
             <div className="absolute inset-0 rotate-6 rounded-[22px] bg-lime opacity-55 sm:animate-[wobble_7s_ease-in-out_infinite]" />
             <div className="absolute inset-0 overflow-hidden rounded-[22px] bg-lime">
               <img src={profile.photo} alt={profile.name} className="size-full object-cover object-[center_20%]" onError={(e) => (e.currentTarget.style.display = 'none')} />
             </div>
-            <div className="absolute -left-2 bottom-[18px] rounded-full bg-[#141410] px-4 py-2 sm:animate-[bob_3.5s_ease-in-out_infinite] font-mono text-[12.5px] text-white shadow-[0_6px_16px_rgba(0,0,0,.18)]">that's me</div>
+            <div className="absolute -left-2 bottom-[18px] rounded-full bg-panel px-4 py-2 sm:animate-[bob_3.5s_ease-in-out_infinite] font-mono text-[12.5px] text-ink shadow-[0_6px_16px_rgba(47,76,101,.18)]">that's me</div>
           </div>
           <div className="mt-4 flex justify-between font-mono text-[11.5px] text-papermuted"><span>{profile.name}</span><span>Dhaka, BD</span></div>
-        </div>
+        </motion.div>
         <div>
           <SectionHead tag="about" title={about.title} light />
           {about.paragraphs.map((p) => (
-            <p key={p.slice(0, 20)} className="mb-4 max-w-[52ch] text-[17px] text-papermuted">{p}</p>
+            <ScrollWords key={p.slice(0, 20)} text={p} className="mb-4 max-w-[52ch] text-[17px] text-paperink" />
           ))}
           <div className="mt-7 grid gap-5.5 sm:grid-cols-2">
             {about.points.map(({ title, text }, i) => (
@@ -162,8 +164,11 @@ export function Skills() {
 }
 
 function Timeline({ items }) {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.8', 'end 0.6'] })
   return (
-    <div className="border-t border-paperline">
+    <div ref={ref} className="relative border-t border-paperline">
+      <motion.div aria-hidden style={{ scaleY: scrollYProgress }} className="absolute -left-3 top-0 h-full w-[2px] origin-top bg-paperink" />
       {items.map((it) => (
         <Reveal key={it.title} className="grid grid-cols-[24px_1fr] gap-x-6 gap-y-1.5 border-b border-paperline py-7.5 transition-[padding] hover:pl-2.5 md:grid-cols-[24px_170px_1fr]">
           <div className={`mt-1.5 size-[9px] rounded-full ${it.current ? 'animate-ring bg-data' : 'bg-paperink'}`} />
@@ -175,7 +180,9 @@ function Timeline({ items }) {
             <div className="mb-2.5 font-mono text-[12.5px] text-papermuted">{it.org}</div>
             {it.bullets && (
               <ul className="m-0 list-disc pl-[18px] text-[14.5px] text-papermuted">
-                {it.bullets.map((b) => <li key={b} className="mb-1">{b}</li>)}
+                {it.bullets.map((b, i) => (
+                  <motion.li key={b} initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.25 + i * 0.12 }} className="mb-1">{b}</motion.li>
+                ))}
               </ul>
             )}
           </div>
@@ -302,7 +309,7 @@ export function Footer() {
   return (
     <footer className="border-t border-soft">
       <div className={`${W} py-8 md:py-12`}>
-        <div className="relative overflow-hidden rounded-2xl border border-line bg-panel px-6 py-8 sm:px-9 md:px-12 md:py-11">
+        <motion.div initial={{ opacity: 0, y: 60, scale: 0.94 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.8 }} className="relative overflow-hidden rounded-2xl border border-line bg-panel px-6 py-8 sm:px-9 md:px-12 md:py-11">
           <div className="pointer-events-none absolute -right-12 -top-20 size-64 rounded-full bg-lime opacity-[.07] blur-[80px]" />
           <div className="relative grid gap-10 md:grid-cols-[1.2fr_.8fr] md:gap-14">
             <div className="max-w-lg">
@@ -337,7 +344,7 @@ export function Footer() {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
         <div className="flex flex-col gap-3 px-1 pt-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p className="m-0 flex flex-wrap items-center gap-x-1.5 gap-y-1">
             <span>© {new Date().getFullYear()} {profile.name}. Built with</span>

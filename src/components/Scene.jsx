@@ -50,7 +50,7 @@ function Network() {
       const k = 1.7 + Math.random() * 0.3
       pts.push(new Vector3(Math.cos(t) * r * k, y * k, Math.sin(t) * r * k))
     }
-    const lime = new Color('#90EE90'), amber = new Color('#90EE90')
+    const lime = new Color('#4b83bd'), amber = new Color('#5e86ec')
     const pos = new Float32Array(N * 3), col = new Float32Array(N * 3)
     pts.forEach((p, i) => { p.toArray(pos, i * 3); (i % 7 === 0 ? amber : lime).toArray(col, i * 3) })
     const l = []
@@ -84,11 +84,11 @@ function Network() {
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[lines, 3]} />
         </bufferGeometry>
-        <lineBasicMaterial color="#90EE90" transparent opacity={0.16} />
+        <lineBasicMaterial color="#4b83bd" transparent opacity={0.16} />
       </lineSegments>
       <mesh>
         <icosahedronGeometry args={[1.05, 1]} />
-        <meshBasicMaterial color="#90EE90" wireframe transparent opacity={0.12} />
+        <meshBasicMaterial color="#4b83bd" wireframe transparent opacity={0.12} />
       </mesh>
     </group>
   )
@@ -115,15 +115,15 @@ function Knot() {
     <group ref={m} position={[1.15, 0, 0]} scale={1.65}>
       <mesh>
         <icosahedronGeometry args={[1.05, 2]} />
-        <meshBasicMaterial color="#90EE90" wireframe transparent opacity={0.16} />
+        <meshBasicMaterial color="#4b83bd" wireframe transparent opacity={0.16} />
       </mesh>
       <mesh rotation={[Math.PI / 2, 0.4, 0]}>
         <torusGeometry args={[1.48, 0.009, 6, 120]} />
-        <meshBasicMaterial color="#90EE90" transparent opacity={0.32} />
+        <meshBasicMaterial color="#4b83bd" transparent opacity={0.32} />
       </mesh>
       <mesh rotation={[0.65, 0.2, 0.9]}>
         <torusGeometry args={[1.32, 0.006, 6, 120]} />
-        <meshBasicMaterial color="#90EE90" transparent opacity={0.2} />
+        <meshBasicMaterial color="#4b83bd" transparent opacity={0.2} />
       </mesh>
     </group>
   )
