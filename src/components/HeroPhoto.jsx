@@ -17,7 +17,7 @@ export default function HeroPhoto() {
         initial={{ opacity: 0, y: 20, scale: 0.94 }}
         animate={reduce ? { opacity: 1, y: 0, scale: 1 } : { opacity: 1, y: [0, -7, 0], scale: 1 }}
         transition={{ opacity: { duration: 0.8 }, y: { duration: 5, repeat: Infinity, ease: 'easeInOut' }, scale: { duration: 0.8 } }}
-        className="relative -top-6 z-[1] w-full max-w-[560px] mix-blend-multiply"
+        className="relative -top-10 z-[1] w-full max-w-[560px] mix-blend-multiply"
       />
 
       {badges.map(([label, pos, delay]) => (
