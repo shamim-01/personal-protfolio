@@ -32,8 +32,8 @@ export function Intro({ done }) {
         >
           <div className="text-center">
             <div className="flex justify-center font-serif text-[clamp(34px,8vw,64px)] font-semibold">
-              {[...'shamimalam.'].map((c, i) => (
-                <motion.span key={i} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className={c === '.' ? 'text-lime' : ''}>{c}</motion.span>
+              {[...'Shamim Alam.'].map((c, i) => (
+                <motion.span key={i} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }} className={c === '.' ? 'text-[#4b83bd]' : 'text-[#172a3a]'}>{c === ' ' ? '\u00a0' : c}</motion.span>
               ))}
             </div>
             <motion.div className="mx-auto mt-4 h-[2px] w-52 origin-left bg-lime" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.2, ease: 'easeInOut' }} />

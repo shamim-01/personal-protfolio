@@ -40,12 +40,16 @@ export default function Hero({ ready }) {
   return (
     <section id="now" className="relative overflow-hidden bg-[#eef5fb] text-[#111820]">
       <motion.div variants={container} initial="hidden" animate={ready ? 'show' : 'hidden'} className={`${W} relative grid min-h-[520px] items-center gap-2 md:grid-cols-[1fr_1.1fr]`}>
-        <div className="relative z-10 py-14 md:py-16">
-          <motion.p variants={item} className="mb-2 text-[12.5px] font-medium text-[#71808a]">
-            Hey, I'm <span className="text-[#5f7891]">{typed}</span>
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-[#d5e1ea]" />
+        <div className="relative z-10 min-w-0 py-14 md:pr-3 md:py-16">
+          <motion.p variants={item} className="mb-2 flex min-w-0 items-baseline overflow-hidden whitespace-nowrap text-[12px] font-medium text-[#71808a] sm:text-[12.5px]">
+            <span className="shrink-0">Hey, I'm&nbsp;</span>
+            <span className="shrink-0 font-semibold text-[#3f6688]">Shamim Alam</span>
+            <span className="shrink-0">&nbsp;—&nbsp;</span>
+            <span className="min-w-0 truncate text-[#5f7891]">{typed}</span>
           </motion.p>
           <motion.h1 variants={{ hidden: {}, show: {} }} className="mb-5 font-serif text-[clamp(43px,5.2vw,68px)] font-black leading-[1.02] tracking-[-0.035em] text-[#101820]">
-            Designing for<br />Amazing People
+            Engineering Ideas<br />Into Reality.
           </motion.h1>
           <motion.p variants={item} className="max-w-[46ch] text-[13.5px] leading-6 text-[#6d7d88]">
             {profile.intro}
