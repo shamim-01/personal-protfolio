@@ -136,3 +136,49 @@ export function ContactKnot() {
     </Stage>
   )
 }
+
+/* ---------- Projects: animated orbital data field ---------- */
+function ProjectField() {
+  const group = useRef()
+  const satellites = useMemo(() => [
+    [1.95, 0.15, 0.25],
+    [-1.7, 0.7, -0.35],
+    [0.3, -1.55, 0.55],
+  ], [])
+
+  useFrame((_, dt) => {
+    const g = group.current
+    g.rotation.z += dt * 0.09
+    g.rotation.x += (mouse.y * 0.08 - g.rotation.x) * Math.min(dt * 2.5, 1)
+    g.rotation.y += (mouse.x * 0.12 - g.rotation.y) * Math.min(dt * 2.5, 1)
+  })
+
+  return (
+    <group ref={group}>
+      {[0.82, 1.25, 1.68].map((radius, i) => (
+        <mesh key={radius} rotation={[Math.PI / 2 + i * 0.42, i * 0.28, i * 0.75]}>
+          <torusGeometry args={[radius, 0.009, 5, 120]} />
+          <meshBasicMaterial color={i === 1 ? '#5e86ec' : '#4b83bd'} transparent opacity={i === 1 ? 0.28 : 0.18} />
+        </mesh>
+      ))}
+      {satellites.map((position, i) => (
+        <mesh key={i} position={position}>
+          <icosahedronGeometry args={[0.09 + i * 0.025, 1]} />
+          <meshBasicMaterial color={i === 1 ? '#5e86ec' : '#4b83bd'} wireframe transparent opacity={0.75} />
+        </mesh>
+      ))}
+      <mesh>
+        <icosahedronGeometry args={[0.34, 2]} />
+        <meshBasicMaterial color="#4b83bd" wireframe transparent opacity={0.34} />
+      </mesh>
+    </group>
+  )
+}
+
+export function ProjectOrbitalField() {
+  return (
+    <Stage className="h-full w-full">
+      <ProjectField />
+    </Stage>
+  )
+}

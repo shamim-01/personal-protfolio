@@ -3,7 +3,11 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Projects from './components/Projects'
 import { Intro, useIntro, CursorGlow, VelocityBand, BackToTop, Particles } from './components/Effects'
-import { Snapshot, About, Journey, Skills, Experience, Contact, Footer } from './components/Sections'
+import {
+  Snapshot, About, Journey, CurrentlyBuilding, Skills, Process,
+  Experience, PortfolioTerminal, AvailabilityAndCollaboration,
+  Contact, Footer,
+} from './components/Sections'
 
 export default function App() {
   const { scrollYProgress } = useScroll()
@@ -22,10 +26,14 @@ export default function App() {
         <Snapshot />
         <About />
         <Journey />
+        <CurrentlyBuilding />
         <Skills />
         <VelocityBand text="React · Node · MongoDB · Tailwind" />
         <Experience />
+        <Process />
         <Projects />
+        <PortfolioTerminal />
+        <AvailabilityAndCollaboration />
         <VelocityBand text="Let's build together" direction={-1} />
         <Contact />
       </main>

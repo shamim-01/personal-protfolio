@@ -1,13 +1,13 @@
 import { lazy, Suspense } from 'react'
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll } from 'framer-motion'
 import { ScrollWords } from './Effects'
-import { W, Card, Chip, SubHead, SectionHead, Reveal, CountUp, use3D } from './ui'
+import { W, EASE, Card, Chip, SubHead, SectionHead, Reveal, CountUp, use3D } from './ui'
 
 const Knot = lazy(() => import('./Scene').then((m) => ({ default: m.ContactKnot })))
 import { ContactHeading, HireBadge } from './ContactHeading'
 import { useClock } from '../hooks'
-import { profile, nav, stack, stats, about, journey, learnHow, learningNext, skills, certs, work, education } from '../data'
+import { profile, nav, stack, stats, about, journey, learnHow, learningNext, skills, certs, work, education, building, processSteps, availability, collaboration } from '../data'
 
 export function Snapshot() {
   const time = useClock()
@@ -18,7 +18,7 @@ export function Snapshot() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-2">
           <Card className="sm:col-span-2 lg:col-span-2">
             <p className="mb-3.5 font-mono text-xs text-muted">building</p>
-            <p className="font-serif text-[22px] leading-[1.3]">Crafting polished, responsive interfaces with React and growing my skills in Next.js, while using SQL, Python and Power BI to turn data into actionable insights.</p>
+            <p className="font-serif text-[22px] leading-[1.3]">Building polished, responsive interfaces for Loan Management System and Trade Finance solutions at ERA-InfoTech, while growing with React, Next.js and TypeScript.</p>
           </Card>
           <Card className="flex flex-col justify-center">
             <div className="mb-3.5 flex items-center justify-between gap-3">
@@ -134,6 +134,80 @@ export function Journey() {
   )
 }
 
+export function CurrentlyBuilding() {
+  return (
+    <section id="building" className="bg-paper py-22 text-paperink">
+      <div className={W}>
+        <SectionHead tag="currently in motion" right="building & learning" title="What I'm working on." light />
+        <div className="grid gap-4 md:grid-cols-3">
+          {building.map(([title, detail], i) => (
+            <motion.article
+              key={title}
+              initial={{ opacity: 0, y: 45, rotateX: 8 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ delay: i * 0.12, duration: 0.7, ease: EASE }}
+              whileHover={{ y: -7, transition: { duration: 0.22 } }}
+              className="group relative min-h-[220px] overflow-hidden rounded-[16px] border border-paperline bg-panel p-6"
+            >
+              <motion.div
+                aria-hidden
+                className="absolute -right-16 -top-16 size-40 rounded-full bg-lime/[.09] blur-2xl"
+                animate={{ scale: [1, 1.18, 1], x: [0, -8, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+              />
+              <div className="relative flex h-full flex-col">
+                <div className="mb-10 flex items-center justify-between">
+                  <span className="grid size-9 place-items-center rounded-full border border-lime/30 font-mono text-[11px] text-lime">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[.14em] text-papermuted">
+                    <span className="size-1.5 animate-pulse rounded-full bg-lime" />
+                    In progress
+                  </span>
+                </div>
+                <h3 className="mb-3 font-serif text-[23px] font-semibold leading-tight transition-transform group-hover:translate-x-1">{title}</h3>
+                <p className="mt-auto font-mono text-[12px] text-papermuted">{detail}</p>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Process() {
+  return (
+    <section id="process" className="py-22">
+      <div className={W}>
+        <SectionHead tag="how work gets done" right="five focused phases" title="From idea to interface." />
+        <div className="grid gap-px overflow-hidden rounded-[16px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+          {processSteps.map((item, i) => (
+            <Reveal key={item.step} className="group relative min-h-[230px] bg-panel p-5 transition-colors hover:bg-lime/[.035] sm:p-6">
+              <motion.span
+                className="absolute left-0 top-0 h-[3px] w-full origin-left bg-lime"
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.65, ease: EASE }}
+              />
+              <p className="mb-10 font-mono text-[11px] text-data">{item.step}</p>
+              <h3 className="mb-3 font-serif text-[21px] font-semibold">{item.title}</h3>
+              <p className="text-[13.5px] leading-6 text-muted">{item.text}</p>
+              <motion.span
+                aria-hidden
+                className="absolute bottom-5 right-5 text-lg text-lime opacity-0"
+                whileHover={{ opacity: 1, x: 3 }}
+              >
+                →
+              </motion.span>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export function Skills() {
   return (
     <section id="skills" className="py-22">
@@ -208,6 +282,131 @@ export function Experience() {
         </div>
       </section>
     </>
+  )
+}
+
+export function PortfolioTerminal() {
+  const [command, setCommand] = useState('')
+  const [lines, setLines] = useState([
+    { type: 'muted', text: 'Welcome. Try: help, about, skills, projects, contact' },
+  ])
+
+  const runCommand = (raw) => {
+    const value = raw.trim().toLowerCase()
+    if (!value) return
+    if (value === 'clear') {
+      setLines([])
+      return
+    }
+
+    const responses = {
+      help: 'Available commands: help, about, skills, projects, building, contact, clear',
+      about: 'Shamim Alam — UI engineer, MERN developer and data analyst.',
+      skills: 'React · Next.js · TypeScript · Node.js · MongoDB · SQL · Python · Power BI',
+      projects: '5 featured projects across MERN, React and data analysis.',
+      building: 'Loan Management System, Trade Finance and modern frontend work with Next.js and TypeScript.',
+      contact: `Email: ${profile.email}`,
+    }
+    setLines((current) => [
+      ...current,
+      { type: 'command', text: `shamim@portfolio ~ $ ${raw.trim()}` },
+      { type: 'response', text: responses[value] || `command not found: ${raw.trim()}. Type "help".` },
+    ])
+  }
+
+  const submit = (event) => {
+    event.preventDefault()
+    runCommand(command)
+    setCommand('')
+  }
+
+  return (
+    <section id="terminal" className="bg-paper py-22 text-paperink">
+      <div className={W}>
+        <SectionHead tag="interactive terminal" right="type a command" title="Explore the portfolio." light />
+        <Reveal className="overflow-hidden rounded-[16px] border border-paperink/15 bg-[#172a3a] shadow-[0_24px_70px_rgba(23,42,58,.16)]">
+          <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+            {[true, false, false].map((active, i) => (
+              <motion.span
+                key={i}
+                animate={{ scale: active ? [1, 1.12, 1] : 1 }}
+                transition={{ duration: 2.4, repeat: active ? Infinity : 0 }}
+                className={`size-2.5 rounded-full ${i === 0 ? 'bg-[#90b9f4]' : i === 1 ? 'bg-[#b7cce1]' : 'bg-[#d7e5f0]'}`}
+              />
+            ))}
+            <span className="ml-2 font-mono text-[10px] text-white/45">shamim-portfolio</span>
+          </div>
+          <div
+            role="log"
+            aria-live="polite"
+            className="h-[300px] overflow-y-auto px-5 py-5 font-mono text-[12.5px] sm:px-7"
+          >
+            {lines.map((line, i) => (
+              <motion.p
+                key={`${i}-${line.text}`}
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                className={`mb-2.5 break-words ${line.type === 'command' ? 'text-[#90b9f4]' : line.type === 'muted' ? 'text-white/45' : 'text-[#dceafa]'}`}
+              >
+                {line.text}
+              </motion.p>
+            ))}
+            <form onSubmit={submit} className="flex items-center gap-2 text-[12.5px] text-[#90b9f4]">
+              <label htmlFor="portfolio-command" className="shrink-0">shamim@portfolio ~ $</label>
+              <input
+                id="portfolio-command"
+                value={command}
+                onChange={(event) => setCommand(event.target.value)}
+                autoComplete="off"
+                spellCheck="false"
+                aria-label="Portfolio terminal command"
+                className="min-w-0 flex-1 border-0 bg-transparent font-mono text-[12.5px] text-[#dceafa] outline-none"
+              />
+            </form>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+export function AvailabilityAndCollaboration() {
+  return (
+    <section id="availability" className="py-22">
+      <div className={W}>
+        <SectionHead tag="ready to collaborate" right="open to work" title="How we could work together." />
+        <div className="grid gap-4 lg:grid-cols-[1.2fr_.8fr]">
+          <div className="grid gap-3 sm:grid-cols-3">
+            {availability.map((item, i) => (
+              <Reveal key={item.title} className="rounded-[14px] border border-line bg-panel p-5">
+                <div className="mb-6 flex items-center justify-between gap-2">
+                  <span className="size-2 rounded-full bg-lime shadow-[0_0_12px_rgba(75,131,189,.55)]" />
+                  <span className="rounded-full border border-lime/20 px-2 py-1 font-mono text-[9.5px] uppercase text-lime">{item.status}</span>
+                </div>
+                <h3 className="mb-2 font-serif text-[19px] font-semibold">{item.title}</h3>
+                <p className="text-[13.5px] text-muted">{item.text}</p>
+              </Reveal>
+            ))}
+          </div>
+          <div className="rounded-[14px] border border-line bg-panel p-5 sm:p-6">
+            <p className="mb-5 font-mono text-xs text-data">// working together</p>
+            {collaboration.map((item, i) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, x: 24 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.12 }}
+                className="border-t border-line py-4 first:border-t-0 first:pt-0"
+              >
+                <h4 className="mb-1 font-serif text-[17px] font-semibold">{item.title}</h4>
+                <p className="text-[13px] leading-5 text-muted">{item.text}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }
 

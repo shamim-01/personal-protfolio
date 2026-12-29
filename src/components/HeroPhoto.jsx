@@ -1,56 +1,7 @@
-import { useEffect, useState } from 'react'
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
-
-const badges = [
-  ['React', 'left-[4%] top-[24%]', 0],
-  ['MERN Stack', 'right-[2%] top-[16%]', 0.6],
-  ['Data Analysis', 'right-[16%] bottom-[35%]', 1.2],
-]
-
-function TypingLabel({ label, delay }) {
-  const reduce = useReducedMotion()
-  const [visibleCount, setVisibleCount] = useState(reduce ? label.length : 0)
-
-  useEffect(() => {
-    if (reduce) {
-      setVisibleCount(label.length)
-      return
-    }
-
-    let index = 0
-    let timeout
-    const typeNext = () => {
-      if (index < label.length) {
-        index += 1
-        setVisibleCount(index)
-        timeout = window.setTimeout(typeNext, 85)
-      } else {
-        timeout = window.setTimeout(() => {
-          index = 0
-          setVisibleCount(0)
-          timeout = window.setTimeout(typeNext, 450)
-        }, 1300)
-      }
-    }
-
-    timeout = window.setTimeout(typeNext, delay)
-    return () => window.clearTimeout(timeout)
-  }, [delay, label, reduce])
-
-  return (
-    <span role="img" aria-label={label}>
-      {[...label].map((letter, i) => (
-        <span key={`${letter}-${i}`} aria-hidden="true" className="transition-opacity duration-150" style={{ opacity: i < visibleCount ? 1 : 0 }}>
-          {letter === ' ' ? '\u00a0' : letter}
-        </span>
-      ))}
-    </span>
-  )
-}
 
 export default function HeroPhoto() {
   const reduce = useReducedMotion()
-  const enable3D = !reduce
   const pointerX = useMotionValue(0)
   const pointerY = useMotionValue(0)
   const rotateX = useSpring(pointerY, { stiffness: 150, damping: 22 })
@@ -70,59 +21,71 @@ export default function HeroPhoto() {
 
   return (
     <motion.div
-      onMouseMove={enable3D ? tilt : undefined}
-      onMouseLeave={enable3D ? resetTilt : undefined}
+      onMouseMove={!reduce ? tilt : undefined}
+      onMouseLeave={!reduce ? resetTilt : undefined}
       style={{ rotateX, rotateY, transformPerspective: 900, transformStyle: 'preserve-3d' }}
-      className="relative mx-auto flex h-[440px] w-full max-w-[580px] items-center justify-center"
+      className="relative mx-auto flex h-[420px] w-full max-w-[450px] items-end justify-center overflow-visible sm:h-[500px]"
     >
-      <div className="relative -top-16 z-[1] w-full max-w-[560px] aspect-[1038/868] lg:-top-28">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.55, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 h-[410px] w-[350px] sm:h-[480px] sm:w-[410px]"
+      >
         <motion.img
-          src="/images/hero-workspace-transparent.png"
-          alt="Isometric illustration of a developer working at a laptop"
-          initial={{ opacity: 0, y: 20, scale: 0.94 }}
-          animate={reduce ? { opacity: 1, y: 0, scale: 1 } : { opacity: 1, y: [0, -7, 0], scale: 1 }}
-          transition={{ opacity: { duration: 0.8 }, y: { duration: 5, repeat: Infinity, ease: 'easeInOut' }, scale: { duration: 0.8 } }}
-          className="absolute inset-0 size-full"
+          src="/images/profile-cutout.png"
+          alt="Shamim Alam"
+          animate={reduce ? undefined : { y: [0, -6, 0] }}
+          transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+          style={{
+            maskImage: 'linear-gradient(to bottom, #000 0%, #000 79%, rgba(0,0,0,.78) 89%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, #000 79%, rgba(0,0,0,.78) 89%, transparent 100%)',
+          }}
+          className="absolute bottom-0 left-1/2 h-[112%] w-[112%] -translate-x-1/2 object-contain object-bottom drop-shadow-[0_18px_25px_rgba(63,103,143,.12)]"
         />
-        <svg viewBox="0 0 1038 868" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] size-full">
-          <motion.rect
-            x="654"
-            y="479"
-            width="5"
-            height="12"
-            rx="1"
-            fill="#4b83bd"
-            animate={reduce ? { opacity: 0.8 } : { opacity: [0.9, 0, 0.9] }}
-            transition={{ duration: 0.85, repeat: Infinity, ease: 'steps(1)' }}
-          />
-          {[[596, 583], [620, 594], [646, 605]].map(([x, y], i) => (
-            <motion.rect
-              key={x}
-              x={x}
-              y={y}
-              width="11"
-              height="5"
-              rx="1"
-              fill="#90b9f4"
-              animate={reduce ? { opacity: 0.12 } : { opacity: [0.08, 0.58, 0.08] }}
-              transition={{ duration: 0.48, delay: i * 0.16, repeat: Infinity, ease: 'easeInOut' }}
-            />
-          ))}
-        </svg>
-      </div>
+      </motion.div>
 
-      {badges.map(([label, pos, delay]) => (
-        <motion.span
-          key={label}
-          style={{ z: enable3D ? 32 : 0 }}
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1, y: reduce ? 0 : [0, -8, 0] }}
-          transition={{ opacity: { delay: 0.8 + delay * 0.3 }, scale: { delay: 0.8 + delay * 0.3, type: 'spring' }, y: { duration: 3.5, delay, repeat: Infinity, ease: 'easeInOut' } }}
-          className={`absolute z-10 ${pos} rounded-full border border-[#b9c9d6]/80 bg-[#eef5fb]/90 px-3 py-1.5 font-mono text-[10.5px] text-[#456b8d] shadow-[0_5px_18px_rgba(63,103,143,.14)] backdrop-blur`}
-        >
-          <TypingLabel label={label} delay={900 + delay * 300} />
-        </motion.span>
-      ))}
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.8, duration: 0.5 }}
+        className="absolute left-[2%] top-[31%] z-20 flex items-center gap-2 rounded-full border border-white/90 bg-white/95 px-3 py-2 text-[10px] font-semibold text-ink shadow-[0_10px_24px_rgba(63,103,143,.13)]"
+      >
+        <span className="size-2 rounded-full bg-lime" />
+        Software Engineer
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: -18 }}
+        animate={{ opacity: 1, x: 0, y: reduce ? 0 : [0, -5, 0] }}
+        transition={{ opacity: { delay: 0.9 }, x: { delay: 0.9 }, y: { duration: 4.2, repeat: Infinity, ease: 'easeInOut' } }}
+        className="absolute bottom-[10%] left-[0%] z-20 w-[128px] rounded-[11px] border border-white/90 bg-white/95 p-2.5 shadow-[0_10px_26px_rgba(63,103,143,.12)] backdrop-blur"
+      >
+        <p className="mb-1.5 font-mono text-[8px] uppercase tracking-[.1em] text-muted">Current role</p>
+        <div className="flex items-center gap-1.5">
+          <span className="grid size-6 shrink-0 place-items-center rounded-md bg-[#e8f1ff] text-[11px] text-data">↗</span>
+          <div>
+            <p className="text-[9px] font-semibold leading-3.5 text-ink">Associate UI Engineer</p>
+            <p className="text-[8px] text-muted">ERA-InfoTech</p>
+          </div>
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 18 }}
+        animate={{ opacity: 1, x: 0, y: reduce ? 0 : [0, 5, 0] }}
+        transition={{ opacity: { delay: 1.05 }, x: { delay: 1.05 }, y: { duration: 4.8, delay: 0.4, repeat: Infinity, ease: 'easeInOut' } }}
+        className="absolute bottom-[9%] right-[0%] z-20 w-[104px] rounded-[11px] border border-white/90 bg-white/95 p-2.5 shadow-[0_10px_26px_rgba(63,103,143,.12)] backdrop-blur"
+      >
+        <div className="mb-2 flex items-center justify-between">
+          <p className="font-mono text-[8px] uppercase tracking-[.08em] text-muted">Projects</p>
+          <span className="size-1.5 rounded-full bg-data" />
+        </div>
+        <div className="flex items-end gap-2">
+          <span className="font-serif text-[23px] font-semibold leading-none text-ink">5+</span>
+          <span className="pb-0.5 text-[8px] leading-3 text-muted">built</span>
+        </div>
+      </motion.div>
     </motion.div>
   )
 }
